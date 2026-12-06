@@ -120,10 +120,9 @@ static YAMLValue *parseMap(YAMLParser *parser)
     assert(parser->peek_token->type == YAMLTokenValueIndicator);
 
     // create the map
-    ComplexHashMap *map = ComplexHashMapInitDefault();
-    YAMLValue *yaml_value_item =
-        ItemInit(map, &SL_COLLECTIONS_TYPE_COMPLEX_HASHMAP,
-                 &ItemValueComplexHashMapOperations);
+    HashMap *map = HashMapInitDefault();
+    YAMLValue *yaml_value_item = ItemInit(map, &SL_COLLECTIONS_TYPE_HASHMAP,
+                                          &ItemValueHashMapOperations);
     while (ALWAYS)
     {
 
@@ -165,20 +164,20 @@ static YAMLValue *parseMap(YAMLParser *parser)
             {
                 Log(TRACE, "found an indent token");
                 nextYAMLToken(parser);
-                ComplexHashMapInsert(map, key, parse(parser));
+                HashMapComplexInsert(map, key, parse(parser));
                 continue;
             }
             if (parser->current_token->type == YAMLTokenListDash)
             {
                 Log(TRACE, "list dash inside map with no indent");
-                ComplexHashMapInsert(map, key, parseList(parser));
+                HashMapComplexInsert(map, key, parseList(parser));
                 nextYAMLToken(parser);
             }
             else if (parser->current_token->type == YAMLTokenScalar)
             {
                 Log(TRACE, "found a normal value: %s",
                     parser->current_token->literal);
-                ComplexHashMapInsert(map, key,
+                HashMapComplexInsert(map, key,
                                      ItemInit(parser->current_token->literal,
                                               &SL_COLLECTIONS_TYPE_STRING,
                                               &ItemValueStringOperations));

@@ -767,7 +767,7 @@ static YAMLToken *handleYAMLLexerStateNormal(YAMLLexer *lexer)
     }
     else if (lexer->current_char == CURLY_CLOSE_CHAR)
     {
-        if (lexer->flow_stack == 0)
+        if (StackSize(lexer->flow_stack) == 0)
         {
             Log(FATAL, "%d", __LINE__);
         }
