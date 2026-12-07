@@ -57,7 +57,7 @@ static void resetLexerState(YAMLLexer *lexer)
     lexer->state = YAMLLexerStateNormal;
 }
 
-void reload(YAMLLexer *lexer)
+static void reload(YAMLLexer *lexer)
 {
     if (lexer->cursor >= CHUNK_SIZE)
     {
@@ -88,7 +88,7 @@ void reload(YAMLLexer *lexer)
     }
 }
 
-char peek(YAMLLexer *lexer, size_t offset)
+static char peek(YAMLLexer *lexer, size_t offset)
 {
     size_t target_pos = lexer->cursor + offset;
 
@@ -173,8 +173,9 @@ extern YAMLLexer *YAMLLexerInit(FILE *file_ptr)
     lexer->indent_stack = StackInitDefault();
     int *zero_int = malloc(sizeof(int));
     *zero_int = 0;
-    StackPush(lexer->indent_stack, ItemInit(zero_int, &SL_COLLECTIONS_TYPE_INT,
-                                            &ItemValueIntOperations));
+    StackPush(lexer->indent_stack,
+              ItemInit(zero_int, &SL_COLLECTIONS_TYPE_INT,
+                       &ITEM_VALUE_INT_DEFAULT_OPERATIONS));
     // StackPrint(lexer->indent_stack);
 
     lexer->flow_stack = StackInitDefault();
@@ -509,7 +510,7 @@ static bool isEndOfDocStart(YAMLLexer *lexer)
            peek(lexer, 1) == DOT_CHAR && isWhiteSpaceOrBreak(peek(lexer, 3));
 }
 
-extern YAMLToken *
+static YAMLToken *
 handleYAMLLexerStateFoundEOFNeedToPopRemainingDedent(YAMLLexer *lexer)
 {
     u_int32_t curr_pos = lexer->cursor;
@@ -708,7 +709,7 @@ static YAMLToken *handleYAMLLexerStateNormal(YAMLLexer *lexer)
         *flow_entry_char = BRACKET_OPEN_CHAR;
         Item *flow_entry =
             ItemInit(flow_entry_char, &SL_COLLECTIONS_TYPE_STRING,
-                     &ItemValueStringOperations);
+                     &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
         StackPush(lexer->flow_stack, flow_entry);
 
         advanceChar(lexer);
@@ -758,7 +759,7 @@ static YAMLToken *handleYAMLLexerStateNormal(YAMLLexer *lexer)
         *flow_entry_char = CURLY_OPEN_CHAR;
         Item *flow_entry =
             ItemInit(flow_entry_char, &SL_COLLECTIONS_TYPE_STRING,
-                     &ItemValueStringOperations);
+                     &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
         StackPush(lexer->flow_stack, flow_entry);
         advanceChar(lexer);
         skipSpaceAndNewline(lexer);
@@ -981,7 +982,7 @@ static YAMLToken *handleYAMLLexerStateJustGotNewline(YAMLLexer *lexer)
             int *new_top = malloc(sizeof(int));
             *new_top = lexer->space_count;
             Item *new_top_item = ItemInit(new_top, &SL_COLLECTIONS_TYPE_INT,
-                                          &ItemValueIntOperations);
+                                          &ITEM_VALUE_INT_DEFAULT_OPERATIONS);
             StackPush(lexer->indent_stack, new_top_item);
             // ListPrint(lexer->indent_stack);
 

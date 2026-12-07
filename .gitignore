@@ -63,3 +63,4 @@ test-sanitize
 *.txt
 doxygen/
 testfiles/playground.yaml
+compile_commands.json

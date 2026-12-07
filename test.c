@@ -8,12 +8,12 @@
 // void josh()
 // {
 //     Item *foo = ItemInit(strdup("foo"), &SL_COLLECTIONS_TYPE_STRING,
-//                            &ItemValueStringOperations);
+//                            &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
 //     Item *bar = ItemInit(strdup("bar"), &SL_COLLECTIONS_TYPE_STRING,
-//                            &ItemValueStringOperations);
+//                            &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
 //
 //     Item *bazz = ItemInit(ListInitDefault(), &SL_COLLECTIONS_TYPE_LIST,
-//                             &ItemValueListOperations);
+//                             &ITEM_VALUE_LIST_DEFAULT_OPERATIONS);
 //
 //     ListAddFirst(bazz->value, bar);
 //

@@ -82,7 +82,7 @@ static YAMLValue *parseScalar(YAMLParser *parser)
     assert(parser->current_token->type == YAMLTokenScalar);
     YAMLValue *return_value =
         ItemInit(parser->current_token->literal, &SL_COLLECTIONS_TYPE_STRING,
-                 &ItemValueStringOperations);
+                 &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
     nextYAMLToken(parser);
     return return_value;
 
@@ -121,8 +121,9 @@ static YAMLValue *parseMap(YAMLParser *parser)
 
     // create the map
     HashMap *map = HashMapInitDefault();
-    YAMLValue *yaml_value_item = ItemInit(map, &SL_COLLECTIONS_TYPE_HASHMAP,
-                                          &ItemValueHashMapOperations);
+    YAMLValue *yaml_value_item =
+        ItemInit(map, &SL_COLLECTIONS_TYPE_HASHMAP,
+                 &ITEM_VALUE_HASHMAP_DEFAULT_OPERATIONS);
     while (ALWAYS)
     {
 
@@ -149,7 +150,7 @@ static YAMLValue *parseMap(YAMLParser *parser)
             Log(TRACE, "found key: %s", parser->current_token->literal);
             Item *key = ItemInit(parser->current_token->literal,
                                  &SL_COLLECTIONS_TYPE_STRING,
-                                 &ItemValueStringOperations);
+                                 &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
 
             nextYAMLToken(parser);
             assert(parser->current_token->type == YAMLTokenValueIndicator);
@@ -177,10 +178,11 @@ static YAMLValue *parseMap(YAMLParser *parser)
             {
                 Log(TRACE, "found a normal value: %s",
                     parser->current_token->literal);
-                HashMapComplexInsert(map, key,
-                                     ItemInit(parser->current_token->literal,
-                                              &SL_COLLECTIONS_TYPE_STRING,
-                                              &ItemValueStringOperations));
+                HashMapComplexInsert(
+                    map, key,
+                    ItemInit(parser->current_token->literal,
+                             &SL_COLLECTIONS_TYPE_STRING,
+                             &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
                 nextYAMLToken(parser);
             }
             else
@@ -224,8 +226,8 @@ static YAMLValue *parseList(YAMLParser *parser)
     // create the list
     List *list = ListInitDefault();
     assert(list != NULL);
-    YAMLValue *yaml_value_item =
-        ItemInit(list, &SL_COLLECTIONS_TYPE_LIST, &ItemValueListOperations);
+    YAMLValue *yaml_value_item = ItemInit(list, &SL_COLLECTIONS_TYPE_LIST,
+                                          &ITEM_VALUE_LIST_DEFAULT_OPERATIONS);
     u_int32_t idx = 0;
     while (ALWAYS)
     {
